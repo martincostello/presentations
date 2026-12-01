@@ -51,6 +51,6 @@ jobs:
           **/*.md
 
     - name: Spellcheck
-      uses: rojopolis/spellcheck-github-actions@v0
+      uses: rojopolis/spellcheck-github-actions@v1
       with:
         config_path: .github/spellcheck.yml
