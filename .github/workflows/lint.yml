@@ -16,41 +16,41 @@ permissions: {}
 jobs:
 
   lint-actions:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     permissions:
       contents: read
 
     steps:
 
     - name: Checkout code
-      uses: actions/checkout@v7
+      uses: actions/checkout@v7.0.1
 
     - name: Add actionlint problem matcher
       run: echo "::add-matcher::.github/actionlint-matcher.json"
 
     - name: Lint workflows
-      uses: docker://rhysd/actionlint:1.7.7
+      uses: docker://rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
       with:
         args: -color
 
   lint-markdown:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     permissions:
       contents: read
 
     steps:
 
     - name: Checkout code
-      uses: actions/checkout@v7
+      uses: actions/checkout@v7.0.1
 
     - name: Lint Markdown files
-      uses: DavidAnson/markdownlint-cli2-action@v25
+      uses: DavidAnson/markdownlint-cli2-action@v25.1.0
       with:
         config: .markdownlint.json
         globs: |
           **/*.md
 
     - name: Spellcheck
-      uses: rojopolis/spellcheck-github-actions@v1
+      uses: rojopolis/spellcheck-github-actions@1.0.1
       with:
         config_path: .github/spellcheck.yml
